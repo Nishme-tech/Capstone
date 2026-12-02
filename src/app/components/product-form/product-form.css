@@ -1,0 +1,63 @@
+
+.form-container {
+  max-width: 550px;
+  margin: 35px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000018;
+}
+
+h1 {
+  color: #245c36;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 15px;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+small {
+  color: #666;
+  margin-top: 5px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #218838;
+  color: white;
+  cursor: pointer;
+  flex: 1;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #777;
+}

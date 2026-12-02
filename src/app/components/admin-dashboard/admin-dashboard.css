@@ -1,0 +1,124 @@
+
+.admin-container {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f4f7f4;
+  font-family: Arial, sans-serif;
+}
+
+.admin-container h1 {
+  color: #237a43;
+  text-align: center;
+}
+
+.welcome {
+  text-align: center;
+  color: #666;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+  color: #555;
+}
+
+.stat-card h1 {
+  font-size: 35px;
+}
+
+.product-section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.section-header h2 {
+  color: #237a43;
+}
+
+.add-btn {
+  background: #237a43;
+  color: white;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 5px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 13px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #237a43;
+  color: white;
+}
+
+.product-image {
+  width: 65px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: black;
+  padding: 7px 12px;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 12px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}

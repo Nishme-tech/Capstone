@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+<h1>Welcome to ShopEasy</h1>
+
+<div class="home-page">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+
+    <h2>ShopEasy</h2>
+
+    <div class="nav-links">
+      <a routerLink="/home">Home</a>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register" class="register-btn">Register</a>
+    </div>
+
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Bring Nature Closer to You!</h1>
+
+      <p>
+        Discover beautiful plant pots, gardening tools
+        and accessories for your home and garden.
+      </p>
+
+      <a routerLink="/products" class="shop-btn">
+        Explore Products
+      </a>
+
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="assets/ceramic_pot.avif"
+        alt="Ceramic Plant Pot"
+      >
+    </div>
+
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories">
+
+    <h2>Explore Our Categories</h2>
+
+    <p>Find everything you need for your garden.</p>
+
+    <div class="category-grid">
+
+      @for (category of categories; track category.name) {
+
+        <div class="category-card">
+
+          <img
+            [src]="category.image"
+            [alt]="category.name"
+          >
+
+          <h3>{{ category.name }}</h3>
+
+          <a routerLink="/products">Explore</a>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+
+    <div>
+      <h3>🌱 Quality Products</h3>
+      <p>Useful products for your gardening needs.</p>
+    </div>
+
+    <div>
+      <h3>🛒 Easy Shopping</h3>
+      <p>Browse and add your favourite products to cart.</p>
+    </div>
+
+    <div>
+      <h3>🌿 Garden Essentials</h3>
+      <p>Find tools and accessories in one place.</p>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+
+    <h3>ShopEasy</h3>
+
+    <p>Your one-stop shop for gardening essentials.</p>
+
+    <p>© 2026 ShopEasy. All Rights Reserved.</p>
+
+  </footer>
+
+</div>

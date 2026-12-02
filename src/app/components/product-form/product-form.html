@@ -1,0 +1,105 @@
+<app-navbar></app-navbar>
+
+<div class="form-container">
+
+  <h1>
+    {{ isEditMode ? 'Edit Product' : 'Add New Product' }}
+  </h1>
+
+  <form (ngSubmit)="saveProduct()" #productForm="ngForm">
+
+    <label>Product Name</label>
+
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="product.name"
+      required
+      placeholder="Enter product name"
+    >
+
+    <label>Category</label>
+
+    <select
+      name="category"
+      [(ngModel)]="product.category"
+      required
+    >
+
+      <option value="">Select Category</option>
+
+      <option value="Pots">Pots</option>
+
+      <option value="Tools">Tools</option>
+
+      <option value="Accessories">Accessories</option>
+
+    </select>
+
+    <label>Price (₹)</label>
+
+    <input
+      type="number"
+      name="price"
+      [(ngModel)]="product.price"
+      min="1"
+      required
+    >
+
+    <label>Image Path</label>
+
+    <input
+      type="text"
+      name="image"
+      [(ngModel)]="product.image"
+      placeholder="assets/ceramic_pot.avif"
+      required
+    >
+
+    <small>
+      Enter an existing image path from public/assets.
+    </small>
+
+    <label>Stock Quantity</label>
+
+    <input
+      type="number"
+      name="stock"
+      [(ngModel)]="product.stock"
+      min="0"
+      required
+    >
+
+    <label>Description</label>
+
+    <textarea
+      name="description"
+      [(ngModel)]="product.description"
+      rows="4"
+      placeholder="Enter product description"
+    ></textarea>
+
+    <div class="form-buttons">
+
+      <button
+        type="submit"
+        [disabled]="productForm.invalid">
+
+        {{ isEditMode ? 'Update Product' : 'Add Product' }}
+
+      </button>
+
+      <button
+        type="button"
+        class="cancel-btn"
+        routerLink="/admin">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

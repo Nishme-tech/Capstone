@@ -1,0 +1,38 @@
+
+<div class="product-container">
+
+  <h2>ShopEasy Products</h2>
+
+  <div class="product-grid">
+
+    @for (product of productList; track product.id) {
+
+      <div class="product-card">
+
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          width="150"
+        >
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Category: {{ product.category }}</p>
+
+        <p>Price: {{ product.price | currency:'INR' }}</p>
+
+        <p>Stock: {{ product.stock }}</p>
+
+        <p>{{ product.description }}</p>
+
+      </div>
+
+    } @empty {
+
+      <p>No products available.</p>
+
+    }
+
+  </div>
+
+</div>

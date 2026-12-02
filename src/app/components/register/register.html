@@ -1,0 +1,76 @@
+
+<div class="register-container">
+
+  <h2>Create Your Account</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="registerUser()">
+
+    <!-- Name -->
+    <label>Full Name</label>
+    <input type="text" formControlName="name"
+           placeholder="Enter your name">
+
+    @if (registerForm.get('name')?.touched &&
+         registerForm.get('name')?.hasError('required')) {
+      <small>Name is required</small>
+    }
+
+    <!-- Email -->
+    <label>Email</label>
+    <input type="email" formControlName="email"
+           placeholder="Enter your email">
+
+    @if (registerForm.get('email')?.touched &&
+         registerForm.get('email')?.hasError('required')) {
+      <small>Email is required</small>
+    }
+
+    @if (registerForm.get('email')?.touched &&
+         registerForm.get('email')?.hasError('email')) {
+      <small>Enter a valid email</small>
+    }
+
+    <!-- Password -->
+    <label>Password</label>
+    <input type="password" formControlName="password"
+           placeholder="Enter password">
+
+    @if (registerForm.get('password')?.touched &&
+         registerForm.get('password')?.hasError('required')) {
+      <small>Password is required</small>
+    }
+
+    @if (registerForm.get('password')?.touched &&
+         registerForm.get('password')?.hasError('minlength')) {
+      <small>Password must contain at least 6 characters</small>
+    }
+
+    <!-- Confirm Password -->
+    <label>Confirm Password</label>
+    <input type="password" formControlName="confirmPassword"
+           placeholder="Confirm password">
+
+    @if (registerForm.get('confirmPassword')?.touched &&
+         registerForm.get('confirmPassword')?.hasError('required')) {
+      <small>Confirm password is required</small>
+    }
+
+    @if (registerForm.get('confirmPassword')?.touched &&
+         registerForm.hasError('passwordMismatch')) {
+      <small>Passwords do not match</small>
+    }
+
+    <!-- Messages -->
+    @if (successMessage) {
+      <p class="success">{{ successMessage }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit">Register</button>
+
+  </form>
+
+</div>
